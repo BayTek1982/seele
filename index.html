@@ -5,10 +5,14 @@
 <meta name="claude:search" content="Geführtes Erstgespräch zur seelischen Gesundheit auf Deutsch. Man beantwortet Fragen zu Stimmung, Angst, Belastungen und Grundbedürfnissen, spricht danach frei mit Claude oder beantwortet offene Fragen und bekommt eine Vorab-Einschätzung mit nächsten Schritten und einem Text für die Arztpraxis. Ruhige dunkle Oberfläche, eine Frage pro Bildschirm. Auch: Selbsttest, PHQ-9, GAD-7, Therapie-Vorgespräch.">
 <meta name="description" content="Geführtes Erstgespräch zur seelischen Gesundheit mit Fragen zu Stimmung, Angst und Grundbedürfnissen. Anonym, ohne Anmeldung. Keine Diagnose.">
 <meta name="theme-color" content="#0a0d12">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kompass Seele"><meta property="og:description" content="Geführtes Erstgespräch zur seelischen Gesundheit. Anonym, ohne Anmeldung. Keine Diagnose.">
+<meta property="og:url" content="https://seele.kompassapps.de/"><meta property="og:image" content="https://seele.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
 @font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark light;--bg:light-dark(#f4f6f9,#0a0d12);--card:light-dark(#fff,#0f1620);--line:light-dark(#c3ccd8,#2a3749);--ink:light-dark(#16202c,#dfe6ef);--mut:light-dark(#526071,#93a0b2);--acc:light-dark(#1f6fe0,#4c9aff);--on:light-dark(#fff,#07101c);--soft:light-dark(#dfeafb,#13263f);--red:light-dark(#c42f2c,#f0605d);--redbg:light-dark(#fde9e8,#2b1417);--grn:light-dark(#0b7f55,#1fcf8f);--gold:light-dark(#9a7000,#f5c542)}
+:root{color-scheme:dark light;--bg:light-dark(#f4f6f9,#0a0d12);--card:light-dark(#fff,#0f1620);--line:light-dark(#c3ccd8,#2a3749);--ink:light-dark(#16202c,#dfe6ef);--mut:light-dark(#526071,#93a0b2);--acc:light-dark(#1f6fe0,#4c9aff);--on:light-dark(#fff,#07101c);--s2:light-dark(#dfeafb,#13263f);--red:light-dark(#c42f2c,#f0605d);--redbg:light-dark(#fde9e8,#2b1417);--grn:light-dark(#0b7f55,#1fcf8f);--gold:light-dark(#9a7000,#f5c542)}
 :root:not([data-theme=light]):not([data-theme=dark]){color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,14 +33,14 @@ button:disabled{opacity:.5;cursor:default}
 button.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600;text-align:center}
 button.t{border-color:transparent;background:none;color:var(--mut)}
 button.r{min-height:44px;border-color:var(--red);color:var(--red);background:none;font-weight:600}
-button[aria-pressed=true]{background:var(--soft);border-color:var(--acc);font-weight:600}
+button[aria-pressed=true]{background:var(--s2);border-color:var(--acc);font-weight:600}
 #bar{height:5px;border-radius:9px;background:var(--line);margin-bottom:28px;overflow:hidden}
 #bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .opts{display:grid;gap:10px;margin:22px 0}.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 #ki .row,#ki button+p{margin-top:12px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;align-items:center}
 textarea{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);resize:vertical}
 .teil{color:var(--acc);font-weight:600;margin-bottom:6px}
-.bild{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:var(--soft)}
+.bild{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:var(--s2)}
 label.ok{display:flex;gap:12px;margin:20px 0;cursor:pointer}label.ok input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
 .lb{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:20px 0}
 .lb div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.lb button{padding:4px;text-align:center;font-size:14px}
@@ -45,14 +49,15 @@ label.ok{display:flex;gap:12px;margin:20px 0;cursor:pointer}label.ok input{width
 .not a b{display:block;font-size:22px;color:var(--red)}
 #chat{display:grid;gap:12px;margin:20px 0}
 #chat p{margin:0;padding:12px 16px;border-radius:16px;white-space:pre-wrap;max-width:88%;overflow-wrap:anywhere;justify-self:start;background:var(--card)}
-#chat p.ich{justify-self:end;background:var(--soft)}
+#chat p.ich{justify-self:end;background:var(--s2)}
 .m{margin:18px 0}.m>div:first-child{display:flex;justify-content:space-between;gap:12px;font-weight:600}
 .m .tr{position:relative;height:14px;border-radius:9px;background:var(--line);margin:8px 0;overflow:hidden}.m .tr i{position:absolute;inset:0 auto 0 0}
-.next{background:var(--soft);border-radius:16px;padding:18px;margin:20px 0}.next h3{margin-top:0}
+.next{background:var(--s2);border-radius:16px;padding:18px;margin:20px 0}.next h3{margin-top:0}
 ul,ol{padding-inline-start:22px;margin:0 0 12px}li{margin-bottom:8px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;background:var(--card);padding:16px;border-radius:12px;margin:0 0 12px}
 main{padding-bottom:60px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header #kfKnopf{min-height:44px;margin:0;text-align:center}header .kz-zurueck{min-height:44px;margin:0}
 </style></head><body>
 <header><b>Kompass Seele</b><button class="r" id="hilfe">Hilfe sofort</button></header>
 <main><div id="bar" hidden><i></i></div><div id="app"></div></main>
@@ -308,4 +313,4 @@ if(WEB&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.ser
 hot?.snapshot?.(()=>({S,entwurf}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
-</script></body></html>
+</script><script src="kompass-start.js"></script><script src="kompass-farben.js"></script></body></html>
